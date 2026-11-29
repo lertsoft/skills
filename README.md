@@ -7,6 +7,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | Skill | Source |
 | --- | --- |
 | [`audit-state-machines`](skills/audit-state-machines/) | Architecture and correctness audit using state-machine inventories and TLA+/TLC. |
+| [`caveman`](skills/caveman/) | Standalone terse writing mode adapted from [Julius Brussee's Caveman skill](https://github.com/JuliusBrussee/caveman/tree/a8c62ab1661162dab985d7a0473a1d0ee122624c/skills/caveman). |
 | [`explain-diff`](skills/explain-diff/) | HTML and Notion walkthroughs inspired by [Geoffrey Litt's Explain Diff prompts](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524). |
 | [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
