@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/README.md
+!/skills/
+!/harness-skills/
+
+.DS_Store
+.env
+.env.*
+
+/skills/find-skills
+/skills/frontend-design
+/skills/remotion-best-practices
+/skills/miyo-parse
+/skills/miyo-search

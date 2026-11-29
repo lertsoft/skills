@@ -1,0 +1,28 @@
+# Agent Skills
+
+Versioned catalog of my installed agent skills. `skills/` contains shared skills; `harness-skills/` contains snapshots of skills installed for a specific harness. Tool-bundled skills are managed by their harness.
+
+## Hosted here
+
+| Skill | Source |
+| --- | --- |
+| [`audit-state-machines`](skills/audit-state-machines/) | Architecture and correctness audit using state-machine inventories and TLA+/TLC. |
+| [`explain-diff`](skills/explain-diff/) | HTML and Notion walkthroughs inspired by [Geoffrey Litt's Explain Diff prompts](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524). |
+| [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
+| [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
+| [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |
+| [`yeet`](harness-skills/codex/yeet/) | [OpenAI's Yeet skill](https://github.com/openai/skills/tree/8766dfebfe2eafb3740e5f084b08682b299590ce/skills/.curated/yeet), installed in Codex. |
+
+To use a hosted skill, copy its whole directory into your harness's skills directory, keeping `SKILL.md` and any supporting files together. For a harness that reads shared Agent Skills, use `~/.agents/skills/`. Third-party copies retain their respective license notices.
+
+## Installed from upstream
+
+These skills are tracked by source rather than copied here. The linked revisions identify the installed version where available.
+
+| Skill | Source |
+| --- | --- |
+| `find-skills` | [Vercel Labs](https://github.com/vercel-labs/skills/tree/66a7b901aad3b30f541f646199ff0df3050b764b/skills/find-skills). The [current upstream version](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) is distributed under MIT. |
+| `frontend-design` | [Anthropic's Claude Code plugin](https://github.com/anthropics/claude-code/tree/62c3cbc47147ddbf666b210be13a91133e7d449e/plugins/frontend-design/skills/frontend-design). |
+| `remotion-best-practices` | [Remotion Agent Skills](https://github.com/remotion-dev/skills/tree/bcddbb086a15c0a43c78b8dc23f2e3f961100625/skills/remotion). |
+| `miyo-parse` | Installed and updated by [Miyo](https://miyo.md/). |
+| `miyo-search` | Installed and updated by [Miyo](https://miyo.md/). |
