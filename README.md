@@ -6,6 +6,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 
 | Skill | Source |
 | --- | --- |
+| [`anatomy`](skills/anatomy/) | [Ryan's Anatomy skill](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80) for interactive isometric figures, mirrored with its rendering kit, examples, and verification tools. |
 | [`audit-state-machines`](skills/audit-state-machines/) | Architecture and correctness audit using state-machine inventories and TLA+/TLC. |
 | [`caveman`](skills/caveman/) | Standalone terse writing mode adapted from [Julius Brussee's Caveman skill](https://github.com/JuliusBrussee/caveman/tree/a8c62ab1661162dab985d7a0473a1d0ee122624c/skills/caveman). |
 | [`explain-diff`](skills/explain-diff/) | HTML and Notion walkthroughs inspired by [Geoffrey Litt's Explain Diff prompts](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524). |
