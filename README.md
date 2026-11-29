@@ -9,11 +9,20 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`anatomy`](skills/anatomy/) | [Ryan's Anatomy skill](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80) for interactive isometric figures, mirrored with its rendering kit, examples, and verification tools. |
 | [`audit-state-machines`](skills/audit-state-machines/) | Architecture and correctness audit using state-machine inventories and TLA+/TLC. |
 | [`caveman`](skills/caveman/) | Standalone terse writing mode adapted from [Julius Brussee's Caveman skill](https://github.com/JuliusBrussee/caveman/tree/a8c62ab1661162dab985d7a0473a1d0ee122624c/skills/caveman). |
+| [`defuddle`](skills/defuddle/) | Obsidian skill for extracting clean Markdown from web pages. |
 | [`explain-diff`](skills/explain-diff/) | HTML and Notion walkthroughs inspired by [Geoffrey Litt's Explain Diff prompts](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524). |
+| [`json-canvas`](skills/json-canvas/) | Obsidian skill for creating and editing `.canvas` files. |
+| [`knap`](skills/knap/) | Obsidian skill for rendering Markdown templates from structured data. |
+| [`obsidian-bases`](skills/obsidian-bases/) | Create `.base` files with views, filters, and formulas. |
+| [`obsidian-cli`](skills/obsidian-cli/) | Work with vaults through the Obsidian desktop CLI. |
+| [`obsidian-headless`](skills/obsidian-headless/) | Use Obsidian Sync and Publish from the command line. |
+| [`obsidian-markdown`](skills/obsidian-markdown/) | Edit Obsidian-flavored Markdown with wikilinks, embeds, callouts, and properties. |
 | [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
 | [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |
 | [`yeet`](harness-skills/codex/yeet/) | [OpenAI's Yeet skill](https://github.com/openai/skills/tree/8766dfebfe2eafb3740e5f084b08682b299590ce/skills/.curated/yeet), installed in Codex. |
+
+The four `obsidian-*` skills, `defuddle`, `json-canvas`, and `knap` are from [Obsidian's official skill collection](https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills).
 
 To use a hosted skill, copy its whole directory into your harness's skills directory, keeping `SKILL.md` and any supporting files together. For a harness that reads shared Agent Skills, use `~/.agents/skills/`. Third-party copies retain their respective license notices.
 
