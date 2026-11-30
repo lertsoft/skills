@@ -11,6 +11,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`caveman`](skills/caveman/) | Standalone terse writing mode adapted from [Julius Brussee's Caveman skill](https://github.com/JuliusBrussee/caveman/tree/a8c62ab1661162dab985d7a0473a1d0ee122624c/skills/caveman). |
 | [`defuddle`](skills/defuddle/) | Obsidian skill for extracting clean Markdown from web pages. |
 | [`explain-diff`](skills/explain-diff/) | HTML and Notion walkthroughs inspired by [Geoffrey Litt's Explain Diff prompts](https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524). |
+| [`impeccable`](skills/impeccable/) | [pbakaus/Impeccable v4.12.0](https://github.com/pbakaus/impeccable/tree/89dd7ea1627fa5a68fc528212293fa9e46ee8972/.agents/skills/impeccable) for frontend design, critique, and polish. OpenCode also has an [`/impeccable` command](harness-skills/opencode/impeccable/impeccable.md); copy it to `~/.config/opencode/commands/` and run `/impeccable init` from a project to get started. |
 | [`json-canvas`](skills/json-canvas/) | Obsidian skill for creating and editing `.canvas` files. |
 | [`knap`](skills/knap/) | Obsidian skill for rendering Markdown templates from structured data. |
 | [`obsidian-bases`](skills/obsidian-bases/) | Create `.base` files with views, filters, and formulas. |

@@ -1,0 +1,3 @@
+# Match Impeccable's launcher line endings on checkout and export.
+scripts/impeccable.cmd text eol=crlf
+scripts/impeccable text eol=lf
