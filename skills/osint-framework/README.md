@@ -1,6 +1,6 @@
 # OSINT Framework setup
 
-Install both `osint-framework` and `osint-evidence` in your agent's skills directory. Agents that discover `~/.agents/skills/` can use the shared copies directly. For Claude Code, put the skill directories or symlinks in `~/.claude/skills/`.
+Install `osint-framework`, `osint-evidence`, `public-web-research`, and `public-dataset-review` in your agent's skills directory. Agents that discover `~/.agents/skills/` can use the shared copies directly. For Claude Code, put the skill directories or symlinks in `~/.claude/skills/`.
 
 The `osint_sources` tool filters a local snapshot of selected [OSINT Framework](https://osintframework.com/) entries. It returns source links and advice on when to use them. It does not look up subjects or contact the listed sites. The skills also work without a tool by reading `references/catalog.json`.
 
@@ -13,14 +13,15 @@ npm ci --ignore-scripts --prefix "$HOME/.config/opencode/plugins/osint-framework
 ```
 
 Use `/osint Verify when a public museum opened` or ask for the `osint-framework` skill.
+Use `/public-research Find studies and datasets about urban tree canopy` for a public catalog search.
 
 ## Pi
 
-With the skills in `~/.agents/skills/`, copy [`harness-skills/pi/osint-framework.ts`](../../harness-skills/pi/osint-framework.ts) to `~/.pi/agent/extensions/`. The extension registers `osint_sources`; start a new session or use `/reload`. Invoke the research skill with `/skill:osint-framework`.
+With the skills in `~/.agents/skills/`, copy [`harness-skills/pi/osint-framework.ts`](../../harness-skills/pi/osint-framework.ts) to `~/.pi/agent/extensions/`; start a new session or use `/reload`. Invoke `/skill:public-web-research` for catalog searches or `/skill:osint-framework` for source discovery.
 
 ## Codex CLI, Gemini CLI, Claude Code, Cursor, and other MCP clients
 
-Requires Node.js 20 or later. Install dependencies beside the server:
+Requires Node.js 20.3 or later. Install dependencies beside the server:
 
 ```sh
 MCP_DIR="$HOME/.agents/skills/osint-framework/mcp"
@@ -51,3 +52,22 @@ For Cursor or clients using `mcpServers` JSON, merge this entry into the client 
 ```
 
 Ask the agent to use the `osint-framework` skill, or ask it to call `osint_sources` with `topic: "archives"`. The client may prefix the tool name with the server name.
+
+## Public catalog search and exports
+
+The same tools are available in OpenCode, Pi, and MCP:
+
+- `public_web_search` queries Crossref (`papers`), World Bank Documents & Reports (`reports`), DataCite (`datasets`), or Internet Archive (`archives`). Use `all` to query all four. The tool sends the topic to the selected catalog APIs and makes one bounded request per catalog. It returns catalog metadata, deduplicates exact record identifiers, and reports errors and rate limits per catalog without retrying. Distinct versions or copies can have different identifiers.
+- `public_web_queries` produces three publisher-specific search links for one category. It makes no network requests. Use it to plan a search or broaden coverage beyond the live APIs.
+
+You can also run the search without an agent. JSON includes the queries sent, timestamps, per-catalog outcomes, and citation leads. URL-only output is useful for follow-up, but does not include source metadata.
+
+```sh
+CLI="$HOME/.agents/skills/osint-framework/scripts/public-web-cli.mjs"
+node "$CLI" --profile all --limit 5 "urban tree canopy" > results.json
+node "$CLI" --profile datasets --format urls "urban tree canopy" > urls.txt
+node "$CLI" --profile papers --limit 3 "urban tree canopy" "rain gardens"
+node "$CLI" --profile archives --plan "railroad maps"
+```
+
+The CLI accepts up to five topics per run. For multiple topics, JSON contains a `reports` array and `remainingTopics` skipped after a rate limit. URL-only output deduplicates links across topics. The CLI exits `0` for a completed run or offline plan, `1` for invalid input, and `2` if any catalog could not be searched. A partial run still emits its available results. Catalog responses are leads; verify the original record and reuse terms before citing or downloading.

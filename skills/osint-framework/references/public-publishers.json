@@ -1,0 +1,22 @@
+{
+  "papers": [
+    { "publisher": "PubMed", "site": "pubmed.ncbi.nlm.nih.gov", "use": "Biomedical literature. Check study type and whether the full text is available." },
+    { "publisher": "arXiv", "site": "arxiv.org/abs", "use": "Research preprints. Check the version and whether the work has been peer reviewed." },
+    { "publisher": "Europe PMC", "site": "europepmc.org/article", "use": "Life sciences articles and preprints. Match DOIs to avoid counting copies twice." }
+  ],
+  "reports": [
+    { "publisher": "U.S. Government Accountability Office", "site": "gao.gov/products", "use": "Official audit and policy reports. Record the report number and scope." },
+    { "publisher": "OECD", "site": "oecd.org/en/publications", "use": "Published policy and statistical reports. Check edition and country coverage." },
+    { "publisher": "World Bank", "site": "documents.worldbank.org/en/publication/documents-reports", "use": "Public report catalog. Verify the language, publication date, and report number." }
+  ],
+  "datasets": [
+    { "publisher": "Data.gov", "site": "catalog.data.gov/dataset", "use": "U.S. public dataset catalog. Follow the publisher's record for terms and files." },
+    { "publisher": "data.europa.eu", "site": "data.europa.eu/data/datasets", "use": "European public-data catalog. Check the contributing agency, coverage, and license." },
+    { "publisher": "World Bank Open Data", "site": "data.worldbank.org/indicator", "use": "International indicators. Check series code, units, and methodology." }
+  ],
+  "archives": [
+    { "publisher": "Library of Congress", "site": "loc.gov/item", "use": "Item records for digitized material. Check dates and rights advisory." },
+    { "publisher": "U.S. National Archives", "site": "catalog.archives.gov/id", "use": "Cataloged historical records. Check the source collection and what is digitized." },
+    { "publisher": "Smithsonian Institution", "site": "si.edu/object", "use": "Museum collection records. Check catalog identifiers and reuse terms." }
+  ]
+}

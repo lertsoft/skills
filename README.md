@@ -19,6 +19,8 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`obsidian-markdown`](skills/obsidian-markdown/) | Edit Obsidian-flavored Markdown with wikilinks, embeds, callouts, and properties. |
 | [`osint-evidence`](skills/osint-evidence/) | Corroborate public-source findings and write cited reports. |
 | [`osint-framework`](skills/osint-framework/) | Public-source research with a curated OSINT Framework catalog. [Setup for OpenCode, Pi, and MCP clients](skills/osint-framework/README.md). |
+| [`public-dataset-review`](skills/public-dataset-review/) | Compare public datasets by provenance, coverage, documentation, and reuse terms. |
+| [`public-web-research`](skills/public-web-research/) | Batch-search public publication catalogs and verify citation leads. [Tool and CLI setup](skills/osint-framework/README.md#public-catalog-search-and-exports). |
 | [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
 | [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |
