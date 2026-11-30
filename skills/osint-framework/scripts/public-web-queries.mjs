@@ -4,7 +4,7 @@ const publishers = JSON.parse(await readFile(new URL("../references/public-publi
 
 export const publicWebTool = {
   name: "public_web_queries",
-  description: "Plan a search for public papers, reports, datasets, or archives. Returns three queries and search links for curated publisher catalogs, without making network requests.",
+  description: 'Plan a search for papers, reports, datasets, or archives with a plain-language topic such as "public transit ridership". Returns three publisher search links without making network requests.',
 }
 
 export const publicWebProfiles = Object.keys(publishers)

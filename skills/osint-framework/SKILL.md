@@ -13,3 +13,5 @@ Use the [OSINT Framework](https://osintframework.com/) as a directory for findin
 4. **Check and report.** Capture the source URL, the date of the underlying record or event when known, and what it supports. Use `osint-evidence` for corroboration, conflicting records, media verification, confidence, and reporting. Treat a missing result as a gap unless the source's coverage supports a stronger conclusion.
 
 Start with a shortlist when the user asks for a plan. When the user asks for findings, gather and cite evidence rather than returning a directory of links.
+
+For topic-based searches of papers, reports, datasets, or archives, load `public-web-research`. It gives examples of search terms, CLI commands, and what to tell the user when a search takes time. See [Public catalog search and exports](README.md#public-catalog-search-and-exports) for the plugin's tool names and CLI options.

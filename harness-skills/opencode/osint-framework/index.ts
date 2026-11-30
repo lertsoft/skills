@@ -82,13 +82,14 @@ export default Plugin.define({
       })
       editor.add({
         name: "public-research",
-        description: "Find papers, reports, datasets, and historical records in public catalogs",
+        description: "Find public research. Example: /public-research urban tree canopy. Catalogs can take time to respond.",
         async execute({ sessionID, prompt, delivery }) {
           await ctx.session.prompt({
             ...prompt,
             sessionID,
             delivery,
-            text: prompt.text?.trim() ? prompt.text : "Ask me what topic I want to research in public catalogs.",
+            text: prompt.text?.trim() ? prompt.text
+              : "Show me how to use this command and the CLI, with example search terms and expected timing. Then ask what topic I want to research.",
             skills: [...(prompt.skills ?? []), { id: researchSkillID }],
           })
         },

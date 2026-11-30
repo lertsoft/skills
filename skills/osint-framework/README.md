@@ -60,10 +60,13 @@ The same tools are available in OpenCode, Pi, and MCP:
 - `public_web_search` queries Crossref (`papers`), World Bank Documents & Reports (`reports`), DataCite (`datasets`), or Internet Archive (`archives`). Use `all` to query all four. The tool sends the topic to the selected catalog APIs and makes one bounded request per catalog. It returns catalog metadata, deduplicates exact record identifiers, and reports errors and rate limits per catalog without retrying. Distinct versions or copies can have different identifiers.
 - `public_web_queries` produces three publisher-specific search links for one category. It makes no network requests. Use it to plan a search or broaden coverage beyond the live APIs.
 
+This is the public-catalog workflow inspired by Pagodo. The commands below run the included `public-web-cli.mjs`; they do not require an upstream `pagodo.py` installation.
+
 You can also run the search without an agent. JSON includes the queries sent, timestamps, per-catalog outcomes, and citation leads. URL-only output is useful for follow-up, but does not include source metadata.
 
 ```sh
 CLI="$HOME/.agents/skills/osint-framework/scripts/public-web-cli.mjs"
+node "$CLI" --help
 node "$CLI" --profile all --limit 5 "urban tree canopy" > results.json
 node "$CLI" --profile datasets --format urls "urban tree canopy" > urls.txt
 node "$CLI" --profile papers --limit 3 "urban tree canopy" "rain gardens"
@@ -71,3 +74,17 @@ node "$CLI" --profile archives --plan "railroad maps"
 ```
 
 The CLI accepts up to five topics per run. For multiple topics, JSON contains a `reports` array and `remainingTopics` skipped after a rate limit. URL-only output deduplicates links across topics. The CLI exits `0` for a completed run or offline plan, `1` for invalid input, and `2` if any catalog could not be searched. A partial run still emits its available results. Catalog responses are leads; verify the original record and reuse terms before citing or downloading.
+
+### Search terms and timing
+
+| Profile | Example topic |
+| --- | --- |
+| `papers` | `urban tree canopy` |
+| `reports` | `coastal flood adaptation` |
+| `datasets` | `public transit ridership` |
+| `archives` | `railroad maps` |
+| `all` | `rain gardens` |
+
+Use one quoted argument per topic, up to 100 characters each. Use plain-language terms rather than URLs or search operators. Start short. Try a synonym if you get few results, or add a place or research subject if the search is too broad.
+
+An offline plan makes no network requests. A live search waits up to 12 seconds per catalog, one catalog at a time: allow about 48 seconds for one topic with `all`, or about four minutes for five topics if every catalog request times out. Those figures cover the catalog requests; opening records, trying alternate terms, or confirming citations can take longer.

@@ -2,7 +2,7 @@ import { normalizePublicTopic, publicWebProfiles } from "./public-web-queries.mj
 
 export const publicSearchTool = {
   name: "public_web_search",
-  description: "Search official public catalogs for published papers, reports, datasets, or archive items. Use a short research topic; returns citation leads and per-catalog outcomes.",
+  description: 'Search public catalogs using a plain-language topic such as "urban tree canopy" or "railroad maps". Returns citation leads and per-catalog outcomes. Allows up to 12 seconds per catalog (about 48 seconds for all).',
 }
 
 export const publicSearchProfiles = ["all", ...publicWebProfiles]

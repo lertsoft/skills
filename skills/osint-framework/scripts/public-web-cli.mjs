@@ -4,7 +4,10 @@ import { defaultSearchLimit, maxSearchLimit, publicSearchProfiles, searchPublicW
 
 const usage = `Usage: node public-web-cli.mjs [--profile PROFILE] [--limit N] [--format json|urls] [--plan] "topic" ["another topic"...]
 Profiles: ${publicSearchProfiles.join(", ")}. Default: all.
---plan produces publisher search links without making requests. Up to five topics per run.`
+Topics: up to five quoted plain-language phrases, such as "urban tree canopy" or "railroad maps".
+--limit: ${defaultSearchLimit} results per catalog by default; choose 1–${maxSearchLimit}.
+--plan produces publisher search links without making requests.
+Live searches allow up to 12 seconds per catalog (about 48 seconds per topic with all).`
 
 try {
   const { values, positionals } = parseArgs({
