@@ -8,6 +8,9 @@
 .env
 .env.*
 
+/skills/osint-framework/mcp/node_modules/
+/harness-skills/opencode/osint-framework/node_modules/
+
 /skills/find-skills
 /skills/frontend-design
 /skills/remotion-best-practices

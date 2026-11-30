@@ -17,6 +17,8 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`obsidian-cli`](skills/obsidian-cli/) | Work with vaults through the Obsidian desktop CLI. |
 | [`obsidian-headless`](skills/obsidian-headless/) | Use Obsidian Sync and Publish from the command line. |
 | [`obsidian-markdown`](skills/obsidian-markdown/) | Edit Obsidian-flavored Markdown with wikilinks, embeds, callouts, and properties. |
+| [`osint-evidence`](skills/osint-evidence/) | Corroborate public-source findings and write cited reports. |
+| [`osint-framework`](skills/osint-framework/) | Public-source research with a curated OSINT Framework catalog. [Setup for OpenCode, Pi, and MCP clients](skills/osint-framework/README.md). |
 | [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
 | [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |

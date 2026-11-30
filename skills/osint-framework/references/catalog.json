@@ -1,0 +1,64 @@
+{
+  "framework": "https://osintframework.com/",
+  "snapshot": "https://github.com/lockfale/osint-framework/blob/08720d5b594cb7513d7ec81f8e70c400375a85fc/public/arf.json",
+  "topics": {
+    "archives": [
+      {
+        "name": "Internet Archive: Wayback Machine",
+        "url": "https://web.archive.org/",
+        "use": "Find historical captures of a public URL. Record the capture timestamp separately from the date asserted by the page."
+      },
+      {
+        "name": "Common Crawl",
+        "url": "https://commoncrawl.org/",
+        "use": "Look for historical crawl records when an archive has gaps. A crawl record shows retrieval, not the truth of the page."
+      }
+    ],
+    "business-records": [
+      {
+        "name": "Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/",
+        "use": "Look up UK companies by name or company number. Use the filing and its date as the primary record."
+      },
+      {
+        "name": "SEC EDGAR",
+        "url": "https://www.sec.gov/edgar/search/",
+        "use": "Search public SEC filings by issuer, CIK, form, or date. Uses the public search page for the Framework's EDGAR entry."
+      },
+      {
+        "name": "OpenCorporates",
+        "url": "https://opencorporates.com/",
+        "use": "Find registry leads across jurisdictions. Confirm matches using a legal name, jurisdiction, and company number in the original registry."
+      }
+    ],
+    "public-maps": [
+      {
+        "name": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/",
+        "use": "Cross-check named public landmarks and street layouts. Treat edits and missing features as coverage limitations."
+      },
+      {
+        "name": "EarthExplorer",
+        "url": "https://earthexplorer.usgs.gov/",
+        "use": "Find USGS imagery for a public area and date range. Record the acquisition date and resolution; some downloads may require an account."
+      }
+    ],
+    "fact-checking": [
+      {
+        "name": "PolitiFact",
+        "url": "https://www.politifact.com/",
+        "use": "Find published checks on political claims, then trace their citations to the original evidence."
+      },
+      {
+        "name": "SciCheck",
+        "url": "https://www.factcheck.org/scicheck/",
+        "use": "Find fact checks about public science claims. Verify the study or agency statement relied on by the article."
+      },
+      {
+        "name": "Snopes",
+        "url": "https://www.snopes.com/",
+        "use": "Look up circulating stories or miscaptioned media and compare the check with its cited sources."
+      }
+    ]
+  }
+}
