@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Explainer"
+  short_description: "Craft evidence-led charts and interactive visual stories"
+  default_prompt: "Use $visual-explainer to turn this question into a visualization I can read and explore."

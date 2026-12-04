@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much delay can you absorb?</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f6f3ec; color: #182e30; font: 1rem/1.55 system-ui, sans-serif }
+  main { max-width: 52rem; margin: 3rem auto; padding: 0 clamp(1rem,4vw,3rem) }
+  h1 { font: normal clamp(2.4rem,7vw,4.7rem)/.99 Georgia,serif; letter-spacing: -.035em; margin: 0; max-width: 14ch }
+  figure { margin: 2rem 0 1rem; padding: 1rem 0; border-block: 1px solid #abb8af }
+  svg { width: 100%; display: block; font: 13px system-ui,sans-serif; fill: currentColor }
+  label { font-weight: 650 }
+  input { display:block; width:100%; margin: .8rem 0; accent-color: #195e57 }
+  :focus-visible { outline: 2px solid #99401c; outline-offset: 4px }
+  figcaption, details { font-size:.94rem }
+  summary { cursor:pointer }
+  output { font-variant-numeric: tabular-nums }
+</style>
+<main>
+  <h1>How much delay can you absorb?</h1>
+  <p id="intro"></p>
+  <figure>
+    <svg role="img" aria-labelledby="chart-title chart-desc">
+      <title id="chart-title">Departure delays by route</title>
+      <desc id="chart-desc"></desc>
+      <g id="plot"></g>
+    </svg>
+    <figcaption>Each mark represents one hypothetical departure. Filled circles meet your allowance, including departures exactly on the line. Hollow diamonds exceed it.</figcaption>
+  </figure>
+  <label for="allowance">Delay allowance · <output id="value" for="allowance"></output></label>
+  <input type="range" id="allowance" min="0" max="12" step="1" value="5">
+  <p id="result" role="status"></p>
+  <details><summary>Inspect the observations</summary><div id="observations"></div></details>
+</main>
+<script>
+  const routes = [
+    {name: 'A', delays: [1, 2, 3, 4, 9, 11]},
+    {name: 'B', delays: [3, 4, 5, 6, 6, 6]}
+  ];
+  const svg = document.querySelector('svg');
+  const slider = document.querySelector('#allowance');
+  const plot = document.querySelector('#plot');
+  const maxDelay = Number(slider.max);
+  function add(tag, attributes, label) {
+    const element = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    if (label !== undefined) element.textContent = label;
+    plot.append(element);
+  }
+  const means = routes.map(route => route.delays.reduce((a,b) => a+b, 0) / route.delays.length);
+  document.querySelector('#intro').textContent =
+    'Mean delay is ' + means[0] + ' minutes on Route A and ' + means[1] +
+    ' minutes on Route B. See how many departures fit the time you have to spare.';
+  for (const route of routes) {
+    const row = document.createElement('p');
+    row.textContent = 'Route ' + route.name + ' · ' + route.delays.join(', ') + ' minutes';
+    document.querySelector('#observations').append(row);
+  }
+  function render() {
+    const allowance = Number(slider.value);
+    const width = Math.max(215, svg.clientWidth);
+    const x = minutes => 65 + (width-78) * minutes/maxDelay;
+    svg.setAttribute('viewBox', '0 0 '+width+' 163');
+    plot.replaceChildren();
+    add('line', {x1:x(allowance),x2:x(allowance),y1:9,y2:125,stroke:'#99401c','stroke-width':2});
+    const counts = [];
+    routes.forEach((route,i) => {
+      const y = 48 + i*53;
+      add('text',{x:0,y:y+4},'Route '+route.name);
+      add('line',{x1:x(0),x2:x(maxDelay),y1:y,y2:y,stroke:'#a4afa5'});
+      const seen = new Map();
+      for (const delay of route.delays) {
+        const repeats = seen.get(delay) || 0;
+        seen.set(delay,repeats+1);
+        const cx = x(delay), cy = y-repeats*13;
+        if (delay <= allowance) add('circle',{cx,cy,r:5.8,fill:'#195e57'});
+        else add('path',{d:'M '+cx+' '+(cy-6)+' l 6 6 -6 6 -6 -6 Z',fill:'#f6f3ec',stroke:'#4a5652','stroke-width':1.5});
+      }
+      counts.push(route.delays.filter(delay=>delay<=allowance).length);
+    });
+    for(let tick=0;tick<=maxDelay;tick+=2) add('text',{x:x(tick),y:139,'text-anchor':'middle'},tick);
+    add('text',{x:x(0),y:159},'Delay (minutes)');
+    const result = routes.map((route,i)=>'Route '+route.name+' meets the allowance on '+counts[i]+' of '+route.delays.length+' departures').join('. ')+'.';
+    document.querySelector('#value').textContent = allowance+' min';
+    slider.setAttribute('aria-valuetext',allowance+' minutes');
+    document.querySelector('#result').textContent = result;
+    document.querySelector('#chart-desc').textContent = result;
+  }
+  slider.addEventListener('input',render);
+  window.addEventListener('resize',render);
+  render();
+</script>
+</html>

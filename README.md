@@ -26,6 +26,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`sherlock`](skills/sherlock/) | Batch-check public usernames with [Sherlock](https://github.com/sherlock-project/sherlock), filter by site, and summarize candidate profile links and coverage gaps. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
 | [`theharvester`](skills/theharvester/) | Use [theHarvester](https://github.com/laramies/theHarvester) from any directory for bounded public certificate-log lookups and automate reporting from saved evidence. |
+| [`visual-explainer`](skills/visual-explainer/) | Original skill for explanatory charts and model-driven visual stories, inspired by [Ryan’s Anatomy](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80). Includes an interactive, offline example. |
 | [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |
 | [`yeet`](harness-skills/codex/yeet/) | [OpenAI's Yeet skill](https://github.com/openai/skills/tree/8766dfebfe2eafb3740e5f084b08682b299590ce/skills/.curated/yeet), installed in Codex. |
 
