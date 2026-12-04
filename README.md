@@ -25,6 +25,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
 | [`sherlock`](skills/sherlock/) | Batch-check public usernames with [Sherlock](https://github.com/sherlock-project/sherlock), filter by site, and summarize candidate profile links and coverage gaps. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
+| [`theharvester`](skills/theharvester/) | Use [theHarvester](https://github.com/laramies/theHarvester) from any directory for bounded public certificate-log lookups and automate reporting from saved evidence. |
 | [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |
 | [`yeet`](harness-skills/codex/yeet/) | [OpenAI's Yeet skill](https://github.com/openai/skills/tree/8766dfebfe2eafb3740e5f084b08682b299590ce/skills/.curated/yeet), installed in Codex. |
 
