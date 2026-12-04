@@ -23,6 +23,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`public-dataset-review`](skills/public-dataset-review/) | Compare public datasets by provenance, coverage, documentation, and reuse terms. |
 | [`public-web-research`](skills/public-web-research/) | Batch-search public publication catalogs and verify citation leads. [Tool and CLI setup](skills/osint-framework/README.md#public-catalog-search-and-exports). |
 | [`security-audit`](skills/security-audit/) | Read-only source review adapted from Cloudflare's `security-audit-skill`. |
+| [`sherlock`](skills/sherlock/) | Batch-check public usernames with [Sherlock](https://github.com/sherlock-project/sherlock), filter by site, and summarize candidate profile links and coverage gaps. |
 | [`socratic-tutor`](skills/socratic-tutor/) | [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor). |
 | [`pdf`](harness-skills/codex/pdf/) | [OpenAI's PDF skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf), installed in Codex. |
 | [`yeet`](harness-skills/codex/yeet/) | [OpenAI's Yeet skill](https://github.com/openai/skills/tree/8766dfebfe2eafb3740e5f084b08682b299590ce/skills/.curated/yeet), installed in Codex. |
