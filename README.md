@@ -19,6 +19,7 @@ Versioned catalog of my installed agent skills. `skills/` contains shared skills
 | [`obsidian-cli`](skills/obsidian-cli/) | Work with vaults through the Obsidian desktop CLI. |
 | [`obsidian-headless`](skills/obsidian-headless/) | Use Obsidian Sync and Publish from the command line. |
 | [`obsidian-markdown`](skills/obsidian-markdown/) | Edit Obsidian-flavored Markdown with wikilinks, embeds, callouts, and properties. |
+| [`open-pr`](skills/open-pr/) | Original skill for opening thorough GitHub pull requests with before-and-after screenshots/GIFs for visual changes, Mermaid diagrams and rationale for non-visual changes, and verification tables. OpenCode also has an [`/open-pr` command](harness-skills/opencode/open-pr/open-pr.md); copy it to `~/.config/opencode/commands/`. |
 | [`osint-evidence`](skills/osint-evidence/) | Corroborate public-source findings and write cited reports. |
 | [`osint-framework`](skills/osint-framework/) | Public-source research with a curated OSINT Framework catalog. [Setup for OpenCode, Pi, and MCP clients](skills/osint-framework/README.md). |
 | [`public-dataset-review`](skills/public-dataset-review/) | Compare public datasets by provenance, coverage, documentation, and reuse terms. |
